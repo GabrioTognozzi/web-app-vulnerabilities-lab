@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Hai pagato {{ totale }} €. Grazie per il tuo ordine.</p>
+{% if flag %}{% with perche = 'Lo zaino da 100 € è tuo, e l’hai pagato molto meno. La flag è:' %}{% include 'flag.html' %}{% endwith %}
+{% else %}<p>L’ordine è valido, ma l’obiettivo del laboratorio è lo Zaino Quota.</p>{% endif %}
+<p><a href="/carrello">Torna al carrello</a></p>
+{% endblock %}

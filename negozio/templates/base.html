@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titolo }} — ACME</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/acme.css">
+  {% block testa %}{% endblock %}
+</head>
+<body>
+  <header class="testata">
+    <a class="marchio" href="/">ACME</a>
+    <nav aria-label="Negozio">
+      <a href="/cerca">Cerca</a>
+      <a href="/carrello">Carrello</a>
+      <a href="/account">Account</a>
+      <a href="/assistenza">Assistenza</a>
+    </nav>
+  </header>
+  <main>
+    <h1>{{ titolo }}</h1>
+    {% for messaggio in get_flashed_messages() %}<p class="avviso">{{ messaggio }}</p>{% endfor %}
+    {% block corpo %}{% endblock %}
+  </main>
+  <footer>
+    <p>ACME è un’azienda fittizia. Questo negozio è vulnerabile apposta: usalo solo sul tuo computer.</p>
+    <p><a href="/#laboratori">Tutti i laboratori</a></p>
+  </footer>
+</body>
+</html>

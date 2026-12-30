@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Ciao {{ nome }}, sei entrato come {{ ruolo }}.</p>
+{% if flag %}{% with perche = 'Sei nel pannello dell’amministratore. La flag è:' %}{% include 'flag.html' %}{% endwith %}
+{% else %}<p>Il tuo account vede soltanto i suoi ordini, e per ora non ne hai.</p>{% endif %}
+{% endblock %}

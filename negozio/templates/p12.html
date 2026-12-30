@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block corpo %}
+{% if not cliente %}
+<p>Per provare il laboratorio usa l’account di Anna, una cliente del negozio: è già scritto qui sotto.</p>
+<form method="post">
+  <label for="email">Email</label>
+  <input id="email" name="email" value="{{ anna.email }}" autocomplete="off">
+  <label for="password">Password</label>
+  <input id="password" name="password" value="{{ anna.password }}" autocomplete="off">
+  <button>Accedi</button>
+</form>
+{% else %}
+<p>Ciao {{ cliente }}, qui trovi le fatture dei tuoi acquisti.</p>
+<table>
+  <thead><tr><th>Fattura</th><th>Data</th><th>Prodotto</th><th class="numero">Totale</th></tr></thead>
+  <tbody>{% for numero, f in fatture.items() %}<tr><td><a href="/fatture/{{ numero }}">{{ numero }}</a></td><td>{{ f.data }}</td><td>{{ f.prodotto }}</td><td class="numero">{{ f.totale }} €</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% endblock %}

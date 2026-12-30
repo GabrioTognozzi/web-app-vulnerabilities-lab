@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block corpo %}
+{% if not ruolo %}
+<p>Per provare il laboratorio usa l’account in sola lettura di {{ utente.nome }}: è già scritto qui sotto.</p>
+<form method="post">
+  <label for="email">Email</label>
+  <input id="email" name="email" value="{{ utente.email }}" autocomplete="off">
+  <label for="password">Password</label>
+  <input id="password" name="password" value="{{ utente.password }}" autocomplete="off">
+  <button>Accedi</button>
+</form>
+{% else %}
+<div id="gestionale" data-id="{{ utente.id }}" data-ruolo="{{ ruolo }}">
+  <p>{{ utente.nome }}, utente numero {{ utente.id }}, ruolo <code>{{ ruolo }}</code>. <a href="/gestione/esci">Esci</a></p>
+  {% if ruolo == 'admin' %}<p><a href="/gestione/amministrazione">Amministrazione</a></p>{% endif %}
+  <h2>Ordini</h2>
+  <div class="scorri"><table>
+    <thead><tr><th>Numero</th><th>Cliente</th><th>Prodotto</th><th>Stato</th></tr></thead>
+    <tbody id="ordini"></tbody>
+  </table></div>
+  <form id="ruoli" hidden>
+    <h2>Cambia il ruolo di un utente</h2>
+    <label for="utente">Numero dell’utente</label><input id="utente" name="utente" inputmode="numeric">
+    <label for="ruolo">Ruolo</label><select id="ruolo" name="ruolo"><option>lettura</option><option>admin</option></select>
+    <button>Salva</button>
+  </form>
+</div>
+<script src="/gestione/app.js" defer></script>
+{% endif %}
+{% endblock %}

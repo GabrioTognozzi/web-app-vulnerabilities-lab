@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>È il testo che i clienti ricevono quando parte un ordine.</p>
+<form method="post">
+  <label for="modello">Modello</label>
+  <textarea id="modello" name="modello" spellcheck="false" autocapitalize="off">{{ testo }}</textarea>
+  <button>Aggiorna l’anteprima</button>
+</form>
+<h2>Anteprima</h2>
+<pre>{{ anteprima }}</pre>
+{% endblock %}

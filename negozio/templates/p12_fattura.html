@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<table>
+  <tbody>
+    <tr><th>Intestata a</th><td>{{ f.cliente }}</td></tr>
+    <tr><th>Data</th><td>{{ f.data }}</td></tr>
+    <tr><th>Prodotto</th><td>{{ f.prodotto }}</td></tr>
+    <tr><th>Totale</th><td>{{ f.totale }} €</td></tr>
+  </tbody>
+</table>
+{% if flag %}{% with perche = 'Sei entrato come ' ~ cliente ~ ', e stai leggendo la fattura di ' ~ f.cliente ~ '. La flag è:' %}{% include 'flag.html' %}{% endwith %}{% endif %}
+<p><a href="/fatture">Torna alle tue fatture</a></p>
+{% endblock %}

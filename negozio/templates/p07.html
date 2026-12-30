@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Scrivi l’indirizzo della foto di un prodotto: il server la scarica per te.</p>
+<form method="post">
+  <label for="url">Indirizzo della foto</label>
+  <input id="url" name="url" value="{{ url }}" placeholder="https://fornitore.example.it/scarpe.jpg" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button>Importa</button>
+</form>
+{% if errore %}<p class="errore" role="alert">{{ errore }}</p>{% endif %}
+{% if esito %}
+<h2>Che cosa ha ricevuto il server</h2>
+<p>Risposta {{ esito.stato }}, tipo {{ esito.tipo }}.</p>
+<pre>{{ esito.corpo }}</pre>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block corpo %}
+{% with perche = 'Sei amministratore, e il ruolo te lo sei dato da solo. La flag è:' %}{% include 'flag.html' %}{% endwith %}
+<p><a href="/gestione">Torna al gestionale</a></p>
+{% endblock %}

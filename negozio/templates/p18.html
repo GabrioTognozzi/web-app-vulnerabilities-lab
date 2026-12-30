@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<!-- TODO: spostare la password di /redazione fuori da /app/config/redazione.env -->
+<p>Le guide che i clienti ci chiedono più spesso.</p>
+<ul>{% for d in documenti %}<li><a href="/assistenza/documento?nome={{ d }}">{{ d }}</a></li>{% endfor %}</ul>
+{% endblock %}

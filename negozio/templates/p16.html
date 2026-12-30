@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<form>
+  <label for="peso">Peso del pacco, in chili</label>
+  <input id="peso" name="peso" value="{{ peso or '' }}" inputmode="decimal" autocomplete="off">
+  <button>Calcola</button>
+</form>
+{% if costo is not none %}<p class="avviso">La spedizione costa <strong>{{ costo }} €</strong>.</p>{% endif %}
+{% endblock %}

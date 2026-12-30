@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<ul class="prodotti">
+  {% for p in prodotti %}
+  <li><img src="/immagine?file={{ p.foto }}" alt="" width="400" height="300"><strong>{{ p.nome }}</strong>{{ p.prezzo }} €</li>
+  {% endfor %}
+</ul>
+<h2 id="laboratori">I laboratori</h2>
+<p>Ogni pagina ha la vulnerabilità della sua lezione. Lo scenario, gli indizi e la soluzione sono sul sito del corso.</p>
+<table>
+  <thead><tr><th>Lezione</th><th>Pagina</th></tr></thead>
+  <tbody>{% for nome, pagina in laboratori %}<tr><td>{{ nome }}</td><td><a href="{{ pagina }}">{{ pagina }}</a></td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

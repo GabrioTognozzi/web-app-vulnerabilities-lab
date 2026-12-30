@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Il tuo credito è di <strong>{{ credito }} €</strong>.</p>
+<form method="post" action="/carrello/aggiungi">
+  <label for="prodotto">Prodotto</label>
+  <select id="prodotto" name="prodotto">{% for p in prodotti %}<option value="{{ p.id }}">{{ p.nome }}, {{ p.prezzo }} €</option>{% endfor %}</select>
+  <label for="quantita">Quantità</label>
+  <input id="quantita" name="quantita" type="number" min="1" value="1">
+  <button>Aggiungi al carrello</button>
+</form>
+{% if righe %}
+<h2>Nel carrello</h2>
+<table>
+  <thead><tr><th>Prodotto</th><th class="numero">Quantità</th><th class="numero">Importo</th></tr></thead>
+  <tbody>
+    {% for p, quantita, importo in righe %}<tr><td>{{ p.nome }}</td><td class="numero">{{ quantita }}</td><td class="numero">{{ importo }} €</td></tr>{% endfor %}
+    <tr><th>Totale</th><td></td><td class="numero"><strong>{{ totale }} €</strong></td></tr>
+  </tbody>
+</table>
+<form method="post" action="/carrello/paga"><button>Paga con il credito</button></form>
+<form method="post" action="/carrello/svuota"><button class="secondario">Svuota il carrello</button></form>
+{% endif %}
+{% endblock %}

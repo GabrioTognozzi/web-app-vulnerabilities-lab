@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errore in /spedizione</title>
+  <style>
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #fffbe9; }
+    header { padding: 1.25rem; background: #ffe39a; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    main { padding: 1.25rem; max-width: 70rem; }
+    h2 { font-size: 1.1rem; }
+    pre { padding: 1rem; background: #fff; border: 1px solid #dccf9f; white-space: pre-wrap; overflow-wrap: anywhere; }
+    td, th { padding: .35rem 1.25rem .35rem 0; text-align: left; font-family: ui-monospace, Consolas, monospace; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <header><h1>Errore in /spedizione</h1><p>Vedi questa pagina perché <code>DEBUG</code> è acceso.</p></header>
+  <main>
+    <h2>Traccia dell’errore</h2>
+    <pre>{{ traccia }}</pre>
+    <h2>Impostazioni</h2>
+    <table>{% for nome, valore in impostazioni.items() %}<tr><th>{{ nome }}</th><td>{{ valore }}</td></tr>{% endfor %}</table>
+    <h2>Versioni</h2>
+    <p>{{ versioni }}</p>
+  </main>
+</body>
+</html>

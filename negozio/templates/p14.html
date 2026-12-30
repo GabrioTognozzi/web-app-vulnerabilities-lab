@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block corpo %}
+{% if not email %}
+<p>In questo laboratorio la vittima è Mario, un cliente del negozio. Entra come lui.</p>
+<form method="post"><button>Entra come Mario</button></form>
+{% else %}
+<p>Ciao Mario, la tua email è <strong>{{ email }}</strong>.</p>
+{% if flag %}{% with perche = 'L’email l’ha cambiata un altro sito, con la sessione di Mario. La flag è:' %}{% include 'flag.html' %}{% endwith %}{% endif %}
+<form method="post" action="/email/cambia">
+  <label for="email">Nuova email</label>
+  <input id="email" name="email" autocomplete="off">
+  <button>Cambia email</button>
+</form>
+<form method="post"><button class="secondario">Rimetti l’email di Mario</button></form>
+{% endif %}
+{% endblock %}

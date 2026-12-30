@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Che cosa è disponibile adesso:</p>
+<ul id="disponibili"><li>Carico…</li></ul>
+<script>
+  // Chiave pubblica: può stare nel browser, legge soltanto la disponibilità.
+  const CHIAVE_PUBBLICA = '{{ pubblica }}';
+  fetch('/api/magazzino', { headers: { 'X-Api-Key': CHIAVE_PUBBLICA } })
+    .then((r) => r.json())
+    .then(({ disponibili }) => {
+      document.getElementById('disponibili').replaceChildren(
+        ...disponibili.map((nome) => Object.assign(document.createElement('li'), { textContent: nome })),
+      );
+    });
+</script>
+{% endblock %}

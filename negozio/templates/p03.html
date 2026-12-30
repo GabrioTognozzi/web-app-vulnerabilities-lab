@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block testa %}
+<script>
+  // Solo per il laboratorio: quando parte un alert, al posto del suo testo compare la flag.
+  const alertDelBrowser = window.alert.bind(window);
+  window.alert = async () => {
+    const risposta = await fetch('/cerca/popup', { method: 'POST' });
+    alertDelBrowser('Il tuo JavaScript è stato eseguito. La flag è:\n\n' + (await risposta.text()));
+  };
+</script>
+{% endblock %}
+{% block corpo %}
+<form>
+  <label for="q">Che cosa cerchi?</label>
+  <input id="q" name="q" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button>Cerca</button>
+</form>
+{% if q %}
+<h2>Risultati per {{ q }}</h2>
+{% for p in trovati %}<p><strong>{{ p.nome }}</strong>, {{ p.prezzo }} €</p>{% else %}<p>Nessun prodotto trovato.</p>{% endfor %}
+{% endif %}
+{% endblock %}

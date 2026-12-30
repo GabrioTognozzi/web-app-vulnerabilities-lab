@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Per chi scrive le email del negozio.</p>
+<form method="post">
+  <label for="utente">Utente</label>
+  <input id="utente" name="utente" autocomplete="off" autocapitalize="off">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="off">
+  <button>Accedi</button>
+</form>
+{% endblock %}

@@ -1,0 +1,2 @@
+# Su Windows Git cambierebbe le fini riga, e gli script non partirebbero più dentro i container.
+* text=auto eol=lf

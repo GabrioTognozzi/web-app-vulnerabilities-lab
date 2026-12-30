@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Scegli come comincia l’email di conferma dell’ordine.</p>
+<form method="post">
+  <label for="saluto">Saluto</label>
+  <input id="saluto" name="saluto" value="{{ testo }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button>Aggiorna l’anteprima</button>
+</form>
+<h2>Anteprima</h2>
+<pre>{{ anteprima }}</pre>
+{% endblock %}

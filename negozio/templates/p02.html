@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>Per chi gestisce gli ordini di ACME.</p>
+{% if errore %}<p class="errore" role="alert">{{ errore }}</p>{% endif %}
+<form method="post">
+  <label for="email">Email</label>
+  <input id="email" name="email" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="off">
+  <button>Accedi</button>
+</form>
+{% endblock %}

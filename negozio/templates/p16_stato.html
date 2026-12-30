@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block corpo %}
+{% if flag %}
+<p>Servizio attivo. Ultimo riavvio: stamattina.</p>
+{% with perche = 'Una pagina di servizio aperta a tutti, con la password di default. La flag è:' %}{% include 'flag.html' %}{% endwith %}
+{% else %}
+<p>Pagina di servizio, riservata a chi gestisce il sito.</p>
+<form method="post">
+  <label for="utente">Utente</label>
+  <input id="utente" name="utente" autocomplete="off" autocapitalize="off">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="off">
+  <button>Accedi</button>
+</form>
+{% endif %}
+{% endblock %}

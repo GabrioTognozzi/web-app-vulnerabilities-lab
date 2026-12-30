@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block corpo %}
+<p>I fornitori mandano qui i loro ordini, in XML, con una richiesta <code>POST</code>.</p>
+<h2>Esempio</h2>
+<pre>curl -X POST http://localhost:8080/api/ordini \
+  -H 'Content-Type: application/xml' \
+  -d '&lt;ordine&gt;&lt;prodotto&gt;scarpe&lt;/prodotto&gt;&lt;/ordine&gt;'</pre>
+<h2>Provala da qui</h2>
+<form id="prova">
+  <label for="xml">Il tuo ordine</label>
+  <textarea id="xml" spellcheck="false">&lt;ordine&gt;&lt;prodotto&gt;scarpe&lt;/prodotto&gt;&lt;/ordine&gt;</textarea>
+  <button>Manda l’ordine</button>
+</form>
+<pre id="risposta" aria-live="polite" hidden></pre>
+<script>
+  document.getElementById('prova').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const r = await fetch('/api/ordini', { method: 'POST', headers: { 'Content-Type': 'application/xml' }, body: document.getElementById('xml').value });
+    const risposta = document.getElementById('risposta');
+    risposta.hidden = false;
+    risposta.textContent = await r.text();
+  });
+</script>
+{% endblock %}
