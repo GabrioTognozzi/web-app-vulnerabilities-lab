@@ -15,7 +15,7 @@ function pagina(string $titolo, string $corpo, int $stato = 200): void
 </head>
 <body>
   <header class="testata">
-    <a class="marchio" href="/">ACME</a>
+    <a class="marchio" href="/negozio">ACME</a>
     <nav aria-label="Negozio">
       <a href="/cerca">Cerca</a>
       <a href="/carrello">Carrello</a>
@@ -26,7 +26,7 @@ function pagina(string $titolo, string $corpo, int $stato = 200): void
   <main><h1><?= $titolo ?></h1><?= $corpo ?></main>
   <footer>
     <p>ACME è un’azienda fittizia. Questo negozio è vulnerabile apposta: usalo solo sul tuo computer.</p>
-    <p><a href="/#laboratori">Tutti i laboratori</a></p>
+    <p><a href="/negozio#laboratori">Tutti i laboratori</a></p>
   </footer>
 </body>
 </html><?php

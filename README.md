@@ -22,7 +22,8 @@ Non hai Git? Qui su GitHub premi **Code**, poi **Download ZIP**. Decomprimi il f
 nella cartella e lancia solo `docker compose up`.
 
 La prima volta scarica quello che serve e ci mette qualche minuto. Quando nel terminale le righe si
-fermano, apri http://localhost:8080.
+fermano, apri http://localhost:8080: si parte dalla pagina di accesso, che è il primo laboratorio. Gli
+altri sono nell'elenco «Tutti i laboratori», in fondo a ogni pagina.
 
 Per spegnerlo premi Ctrl+C, poi:
 

@@ -2,7 +2,7 @@
 
 import base64
 
-from flask import Blueprint, make_response, render_template, request
+from flask import Blueprint, make_response, redirect, render_template, request
 
 from .prodotti import PRODOTTI
 
@@ -33,8 +33,17 @@ OSPITE = 'O:7:"Profilo":2:{s:4:"nome";s:6:"ospite";s:5:"ruolo";s:6:"utente";}'
 
 
 @bp.get('/')
+def ingresso():
+    # Si comincia dal primo laboratorio. Il cookie nasce già qui, perché la scheda di P-10 dice di aprire il negozio.
+    return con_profilo(redirect('/accedi'))
+
+
+@bp.get('/negozio')
 def home():
-    risposta = make_response(render_template('home.html', titolo='Il negozio', prodotti=PRODOTTI, laboratori=LABORATORI))
+    return con_profilo(make_response(render_template('home.html', titolo='Il negozio', prodotti=PRODOTTI, laboratori=LABORATORI)))
+
+
+def con_profilo(risposta):
     if 'profilo' not in request.cookies:
         risposta.set_cookie('profilo', base64.b64encode(OSPITE.encode()).decode())
     return risposta

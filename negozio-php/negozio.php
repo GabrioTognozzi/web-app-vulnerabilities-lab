@@ -59,5 +59,5 @@ if (getenv('LAB') === 'p10' && $percorso === '/admin') {
     return true;
 }
 
-pagina('Pagina non trovata', '<p>Questo indirizzo nel negozio non c’è.</p><p><a href="/">Torna al negozio</a></p>', 404);
+pagina('Pagina non trovata', '<p>Questo indirizzo nel negozio non c’è.</p><p><a href="/negozio">Torna al negozio</a></p>', 404);
 return true;

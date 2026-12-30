@@ -30,7 +30,7 @@ services:
   # L'unica porta d'ingresso. Risponde solo da questo computer, mai dalla rete.
   porta:
     <<: *chiuso
-    image: acme-lab/porta:1.0
+    image: acme-lab/porta:1.1
     build: ./porta
     networks: [interna, ingresso]
     ports:
@@ -39,92 +39,92 @@ services:
 
   vetrina:
     <<: *negozio
-    image: acme-lab/vetrina:1.0
+    image: acme-lab/vetrina:1.1
     environment: { LAB: vetrina }
 
   p02: # SQL injection
     <<: *negozio
-    image: acme-lab/p02:1.0
+    image: acme-lab/p02:1.1
     environment: { LAB: p02, FLAG: Q0x7MHJfMV91Z3U0bDNfMX0= }
 
   p03: # Cross-Site Scripting
     <<: *negozio
-    image: acme-lab/p03:1.0
+    image: acme-lab/p03:1.1
     environment: { LAB: p03, FLAG: Q0x7NGwzcnRfbjNsbDRfcjFjM3JjNH0= }
 
   p04: # Template injection
     <<: *negozio
-    image: acme-lab/p04:1.0
+    image: acme-lab/p04:1.1
     environment: { LAB: p04, FLAG: Q0x7N19wM3JfN19mNF80OX0= }
 
   p05: # Command injection
     <<: *negozio
-    image: acme-lab/p05:1.0
+    image: acme-lab/p05:1.1
     environment: { LAB: p05, FLAG: Q0x7cHVudDBfM192MXJnMGw0fQ== }
 
   p06: # Path traversal
     <<: *negozio
-    image: acme-lab/p06:1.0
+    image: acme-lab/p06:1.1
     environment: { LAB: p06, FLAG: Q0x7cHVudDBfcHVudDBfc2w0c2h9 }
 
   p07: # Server-Side Request Forgery
     <<: *negozio
-    image: acme-lab/p07:1.0
+    image: acme-lab/p07:1.1
     environment: { LAB: p07, FLAG: Q0x7bDBjNGxoMHN0X2Q0X2QzbnRyMH0= }
 
   p08: # File upload
     <<: *negozio-php
-    image: acme-lab/p08:1.0
+    image: acme-lab/p08:1.1
     environment: { LAB: p08, FLAG: Q0x7dW40X2YwdDBfY2gzXzNzM2d1M30= }
 
   p09: # XML External Entity
     <<: *negozio
-    image: acme-lab/p09:1.0
+    image: acme-lab/p09:1.1
     environment: { LAB: p09, FLAG: Q0x7M250MXQ0XzNzdDNybjR9 }
 
   p10: # Insecure deserialization
     <<: *negozio-php
-    image: acme-lab/p10:1.0
+    image: acme-lab/p10:1.1
     environment: { LAB: p10, FLAG: Q0x7cnUwbDBfNGRtMW5fbjNsX2MwMGsxM30= }
 
   p11: # Autorizzazione debole
     <<: *negozio
-    image: acme-lab/p11:1.0
+    image: acme-lab/p11:1.1
     environment: { LAB: p11, FLAG: Q0x7MWxfcHVsczRudDNfbjBuX2I0c3Q0fQ== }
 
   p12: # IDOR
     <<: *negozio
-    image: acme-lab/p12:1.0
+    image: acme-lab/p12:1.1
     environment: { LAB: p12, FLAG: Q0x7bDRfZjR0dHVyNF9kMV91bl80bHRyMH0= }
 
   p13: # Mass assignment
     <<: *negozio
-    image: acme-lab/p13:1.0
+    image: acme-lab/p13:1.1
     environment: { LAB: p13, FLAG: Q0x7dW5fYzRtcDBfZDFfdHIwcHAwfQ== }
 
   p14: # Cross-Site Request Forgery
     <<: *negozio
-    image: acme-lab/p14:1.0
+    image: acme-lab/p14:1.1
     environment: { LAB: p14, FLAG: Q0x7bDRfcjFjaDEzc3Q0X24wbl8zcjRfdHU0fQ== }
 
   p15: # Broken business logic
     <<: *negozio
-    image: acme-lab/p15:1.0
+    image: acme-lab/p15:1.1
     environment: { LAB: p15, FLAG: Q0x7bTNuMF91bjBfNGxfYzRycjNsbDB9 }
 
   p16: # Security misconfiguration
     <<: *negozio
-    image: acme-lab/p16:1.0
+    image: acme-lab/p16:1.1
     environment: { LAB: p16, FLAG: Q0x7ZDNidWdfNGNjM3MwXzFuX3ByMGR1ejEwbjN9 }
 
   p17: # Segreti esposti
     <<: *negozio
-    image: acme-lab/p17:1.0
+    image: acme-lab/p17:1.1
     environment: { LAB: p17, FLAG: Q0x7bDRfY2gxNHYzX3Y0X3IzdjBjNHQ0fQ== }
 
   p18: # Remote Code Execution e catene
     <<: *negozio
-    image: acme-lab/p18:1.0
+    image: acme-lab/p18:1.1
     environment: { LAB: p18, FLAG: Q0x7dW5fNG4zbGwwX2QwcDBfbF80bHRyMH0= }
 
 networks:
